@@ -77,9 +77,7 @@ class HotwordAdversarialAttackerV2:
             raise RuntimeError("FunASR is not available")
         
         logger.info(f"Loading model: {model_name}")
-        self.model = AutoModel(model=model_name)
-        self.model.to(self.config.device)
-        self.model.eval()
+        self.model = AutoModel(model=model_name, device=self.config.device)
         logger.info(f"Model loaded successfully on {self.config.device}")
         return self.model
     
